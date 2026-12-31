@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Home Assistant app repository: add https://github.com/km-bridge/kmbridge in the app store.
+name: KMBridge
+url: https://github.com/km-bridge/kmbridge
+maintainer: KMBridge

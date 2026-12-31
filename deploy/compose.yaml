@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+#
+# KMBridge with Docker Compose:
+#   docker compose up -d
+# then open http://<host IP>:8080 and create the admin account.
+#
+# Host networking is required: Matter and HomeKit discovery (mDNS), IPv6 and KNX multicast do not work behind
+# Docker's NAT. Configuration, the license and updates installed from the web UI live in the kmbridge-data volume.
+
+services:
+  kmbridge:
+    image: ghcr.io/km-bridge/kmbridge:latest
+    container_name: kmbridge
+    network_mode: host
+    # Starts it again after the host or Docker restarts (the image itself restarts the program after an update).
+    restart: unless-stopped
+    init: true
+    volumes:
+      - kmbridge-data:/data
+      # The license is bound to the host's network card and the KNX interface. If the License page shows
+      # "Hardware not identified", also mount the host's machine ID:
+      # - /etc/machine-id:/etc/machine-id:ro
+    # Port 8080 already taken on the host? Pick another one:
+    # command: ["--web-port", "8081"]
+
+volumes:
+  kmbridge-data:

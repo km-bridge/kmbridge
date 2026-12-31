@@ -1,0 +1,27 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+#
+# Entry point of the KMBridge image. Restarting from the web UI and installing an update end the program
+# normally and expect it to be started again; this does that, so both work without a restart policy (Home
+# Assistant sets none for add-ons, and its watchdog is off by default). A stop signal ends the program and this.
+
+stopping=""
+child=""
+trap 'stopping=1; [ -z "$child" ] || kill -TERM "$child" 2> /dev/null' TERM INT
+
+while :; do
+    /usr/bin/kmbridge "$@" &
+    child=$!
+    code=""
+    while [ -z "$code" ]; do
+        wait "$child"
+        status=$?
+        # A signal ends the wait early; the program is then still shutting down (a zombie still answers kill -0).
+        kill -0 "$child" 2> /dev/null || code=$status
+    done
+    child=""
+    [ -z "$stopping" ] || exit "$code"
+    sleep 3 &
+    wait $!
+    [ -z "$stopping" ] || exit "$code"
+done

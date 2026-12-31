@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+#
+# The image is the one Docker users run. Its entry point starts the program again after a restart from the web UI
+# or an update, so the add-on works with Home Assistant's watchdog off (the default).
+name: KMBridge
+# A published image tag; raised when a release goes final.
+version: "2.1.0"
+slug: kmbridge
+description: KNX gateway with native Matter and HomeKit, and built-in AI agents
+url: https://github.com/km-bridge/kmbridge
+image: ghcr.io/km-bridge/kmbridge
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+# Matter and HomeKit discovery (mDNS), IPv6 and KNX multicast need the host's network.
+host_network: true
+# The web UI is served from the root path, so it opens on its own port instead of in the sidebar.
+webui: "http://[HOST]:[PORT:8080]/"

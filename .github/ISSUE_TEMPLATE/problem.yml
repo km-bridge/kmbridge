@@ -1,0 +1,51 @@
+name: Problem
+description: Something does not work as documented
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste logs: they contain addresses and device names. Use **Send report** on the error notice in KMBridge and enter the report number below.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown on the System page
+      placeholder: 2.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed with
+      options:
+        - Docker
+        - Home Assistant add-on
+        - install.sh
+        - Manual download
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: processor
+    attributes:
+      label: Processor
+      options:
+        - x86-64
+        - ARM64
+        - 32-bit ARM
+    validations:
+      required: true
+  - type: input
+    id: report
+    attributes:
+      label: Report number
+      description: From Send report
+      placeholder: KR7H3K9QTZ
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead
+    validations:
+      required: true
